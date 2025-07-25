@@ -278,37 +278,38 @@
     
             document.getElementById(`stopAlert-${dev_eui}`).style.display = 'none';
         }
+        
+        // Route to the alert from Forest Homebase - Improve on it.
+        // function displayRouteToForest(dev_eui, location) {
+        //     const forestCenter = { lat: -0.5500, lng: 35.6480 }; // Mau Forest Center
     
-        function displayRouteToForest(dev_eui, location) {
-            const forestCenter = { lat: -0.5500, lng: 35.6480 }; // Mau Forest Center
+        //     const request = {
+        //         origin: location,
+        //         destination: forestCenter,
+        //         travelMode: google.maps.TravelMode.DRIVING,
+        //         provideRouteAlternatives: true
+        //     };
     
-            const request = {
-                origin: location,
-                destination: forestCenter,
-                travelMode: google.maps.TravelMode.DRIVING,
-                provideRouteAlternatives: true
-            };
+        //     directionsService.route(request, (result, status) => {
+        //         if (status === "OK") {
+        //             directionsRenderer.setDirections(result);
+        //             displayRouteInfo(result);
+        //         } else {
+        //             console.error("Error calculating route:", status);
+        //         }
+        //     });
+        // }
     
-            directionsService.route(request, (result, status) => {
-                if (status === "OK") {
-                    directionsRenderer.setDirections(result);
-                    displayRouteInfo(result);
-                } else {
-                    console.error("Error calculating route:", status);
-                }
-            });
-        }
+        // function displayRouteInfo(result) {
+        //     const routeInfoDiv = document.getElementById("route-info");
+        //     routeInfoDiv.innerHTML = "";
     
-        function displayRouteInfo(result) {
-            const routeInfoDiv = document.getElementById("route-info");
-            routeInfoDiv.innerHTML = "";
-    
-            result.routes.forEach((route, index) => {
-                const time = route.legs[0].duration.text;
-                const distance = route.legs[0].distance.text;
-                routeInfoDiv.innerHTML += `<p><strong>Route ${index + 1}:</strong> ${distance}, ${time}</p>`;
-            });
-        }
+        //     result.routes.forEach((route, index) => {
+        //         const time = route.legs[0].duration.text;
+        //         const distance = route.legs[0].distance.text;
+        //         routeInfoDiv.innerHTML += `<p><strong>Route ${index + 1}:</strong> ${distance}, ${time}</p>`;
+        //     });
+        // }
     
         window.onload = loadGoogleMaps;
     </script>    
